@@ -3,7 +3,7 @@
 Mã nguồn và kết quả thực nghiệm của báo cáo môn **Dự án công nghệ (INT3132)** — Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (UET-VNU).
 
 - **Sinh viên thực hiện:** Nguyễn Việt Thắng
-- **Giảng viên hướng dẫn:** Trần Trọng Hiếu
+- **Giảng viên hướng dẫn:** PGS.TS. Trần Trọng Hiếu
 
 ## Tổng quan
 
