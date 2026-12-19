@@ -1,0 +1,14 @@
+{
+ "instance": "AS02",
+ "gen": "tree15",
+ "seed": 1,
+ "tl": 60.0,
+ "columns": 132196,
+ "t_gen": 0.6,
+ "t_mip": 7.4,
+ "status": 2,
+ "Z": 1866617.7370210008,
+ "gap_chon_mau": 8.287847224249399e-05,
+ "vi_pham": 0,
+ "cuon": 35
+}

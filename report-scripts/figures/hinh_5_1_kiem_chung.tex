@@ -1,0 +1,43 @@
+% Hình 5.1: các thành phần của hệ thống dựng lại (thư mục 1.5d-slitting/sp_milp) và bốn đường kiểm chứng.
+% Biên dịch: xelatex hinh_5_1_kiem_chung.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcommand\code[1]{{\ttfamily\fontsize{7pt}{8.5pt}\selectfont #1}}
+\begin{document}
+\fontsize{9pt}{11pt}\selectfont\hyphenpenalty=10000
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  mod/.style={draw=black!75, fill=blue!8, rounded corners=2pt, align=center, text width=27mm, inner sep=3pt, minimum height=12mm},
+  data/.style={mod, fill=black!5},
+  chk/.style={draw=black!75, fill=orange!10, rounded corners=2pt, align=left, text width=32.5mm, inner sep=2.5pt, minimum height=23mm, anchor=north},
+  res/.style={align=left, text width=33mm, font=\fontsize{8.5pt}{10pt}\selectfont\itshape, anchor=north},
+  arr/.style={-{Stealth[length=2mm]}, black!80, thick}
+]
+\node[data] (dat) {Dữ liệu Zenodo: \texttt{.dat} và nghiệm \texttt{.tab}};
+\node[mod, right=of dat] (read) {Bộ đọc dữ liệu\\\code{ampl\_dat.py}};
+\node[mod, right=of read] (model) {Mô hình MILP (1)--(68)\\\code{sp\_model.py}};
+\node[mod, right=of model] (solve) {Gurobi 13, HiGHS\\\code{run\_gurobi.py}};
+\draw[arr] (dat) -- (read); \draw[arr] (read) -- (model); \draw[arr] (model) -- (solve);
+
+% thanh nối
+\coordinate (busL) at ($(dat.south)+(0,-7mm)$);
+\draw[black!80, thick] (model.south) -- (model.south |- busL);
+\draw[black!80, thick] (solve.south) -- (solve.south |- busL);
+
+\foreach \k/\x/\t/\c/\r in {
+  1/0/{\textbf{(1) Cố định nghiệm tác giả}\\cố định biến rời rạc theo \texttt{.tab}, giải phần liên tục bằng LP}/{check\_fixed\_solutions.py}/{Z khớp Bảng 6: mô hình không quá chặt},
+  2/38.5/{\textbf{(2) Bộ kiểm tra độc lập}\\luật R1--R10 viết riêng, tự tính lại Z của nghiệm}/{indep\_check.py}/{0 vi phạm: nghiệm đúng các luật đã đọc từ bài},
+  3/77/{\textbf{(3) Đo từng hàng}\\vi phạm và hàng chạm biên; giải lại phần liên tục}/{audit.py, analyze\_sol.py}/{biết nghiệm dựa vào ràng buộc nào},
+  4/115.5/{\textbf{(4) Đột biến và stress}\\đổi nghiệm hoặc hàm mục tiêu, so phán đoán của MILP với (2)}/{diff\_test.py, stress\_probe.py}/{0 bất đồng: không thấy mô hình quá lỏng}}
+{
+  \node[chk] (k\k) at ($(busL)+(\x mm,-6mm)$) {\t\\[1pt]\code{\c}};
+  \node[res] at ($(k\k.south)+(0,-1.5mm)$) {\r};
+  \draw[arr] (k\k.north |- busL) -- (k\k.north);
+}
+\draw[black!80, thick] (k1.north |- busL) -- (k4.north |- busL);
+\end{tikzpicture}
+\end{document}

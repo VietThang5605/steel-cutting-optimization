@@ -1,0 +1,36 @@
+% Sơ đồ ba bước của phương pháp kết hợp, theo 1.5d-slitting/ket_hop/so_bo_sinh.py, chon_mau.py, khoi_dau.py.
+% Biên dịch: xelatex hinh_kh_1_so_do.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\fontsize{9pt}{11pt}\selectfont\hyphenpenalty=10000
+\begin{tikzpicture}[
+  dat/.style={draw=black!75, fill=black!5, rounded corners=2pt, align=center, text width=148mm, inner sep=3pt},
+  st/.style={draw=black!80, fill=blue!8, rounded corners=2pt, align=left, text width=43mm, inner sep=4pt, minimum height=35mm, anchor=north west},
+  ket/.style={draw=black!70, fill=orange!10, rounded corners=2pt, align=left, text width=43mm, inner sep=4pt, minimum height=16mm, anchor=north west},
+  arr/.style={-{Stealth[length=2mm]}, black!75, thick}
+]
+\node[st] (b1) at (0,0) {\textbf{Bước 1. Sinh mẫu}\\[2pt]
+  Với mỗi cuộn và mỗi độ dài cắt thử:\\[1pt]
+  thanh = bề rộng $W_c-2r$\\
+  chi tiết = bề rộng đơn $w_o$\\[2pt]
+  Rẽ nhánh kiểu TREE, có giới hạn số dao; bỏ mẫu không hợp lệ.};
+\node[st] (b2) at (52.5mm,0) {\textbf{Bước 2. MILP chọn mẫu}\\[2pt]
+  Mỗi cuộn dùng tối đa một mẫu.\\[2pt]
+  Cực tiểu cùng hàm mục tiêu $10f_1+f_2+30f_3$ trên các mẫu đã sinh.\\[2pt]
+  Giới hạn 60 giây.};
+\node[st] (b3) at (105mm,0) {\textbf{Bước 3. MILP đầy đủ}\\[2pt]
+  Cố định biến rời rạc theo lời giải bước 2, giải LP để có điểm khởi đầu.\\[2pt]
+  Gurobi giải mô hình (1)--(68) từ điểm này trong thời gian còn lại.};
+\node[dat, above=7mm of b2] (d) {\textbf{Dữ liệu:} kho cuộn, đơn hàng, line xẻ, giới hạn dao, số pass và khối lượng};
+\node[ket, below=7mm of b1.south west, anchor=north west] (o1) {tập mẫu hợp lệ, kèm line, tốc độ, số pass và chi phí};
+\node[ket, below=7mm of b2.south west, anchor=north west] (o2) {lời giải khả thi cho bài gốc; cận dưới ở bước này \textbf{không} dùng cho bài gốc};
+\node[ket, below=7mm of b3.south west, anchor=north west] (o3) {lời giải cuối, cận dưới và gap của bài gốc; kiểm lại bằng bộ kiểm tra độc lập};
+\foreach \k in {1,2,3} {\draw[arr] (b\k) -- (o\k); \draw[arr] (b\k.north |- d.south) -- (b\k.north);}
+\draw[arr] (b1.east) -- (b2.west); \draw[arr] (b2.east) -- (b3.west);
+\end{tikzpicture}
+\end{document}

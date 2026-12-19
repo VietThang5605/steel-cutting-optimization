@@ -1,0 +1,60 @@
+% Hình 4.1: một mẫu cắt trên cuộn (nhìn từ trên, cuộn đã trải phẳng), theo mô tả ở mục 2 của Sierra-Paradinas et al. (2024).
+% Biên dịch: xelatex hinh_4_1_xe_cuon.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,patterns}
+\begin{document}
+\fontsize{9.5pt}{11.5pt}\selectfont
+\begin{tikzpicture}[x=0.8mm,y=1mm,
+  strip/.style={draw=black!70, fill=blue!10},
+  left/.style={draw=black!70, fill=orange!15},
+  trim/.style={draw=black!70, pattern=north east lines, pattern color=black!45},
+  rew/.style={draw=black!60, dashed, fill=black!6},
+  cut/.style={draw=red!65!black, very thick},
+  dim/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, black!80},
+  lab/.style={font=\fontsize{8.5pt}{10pt}\selectfont}
+]
+% kích thước vẽ (không theo tỉ lệ thật)
+\def\Lc{108}   % độ dài cuộn L_c
+\def\Xc{78}    % độ dài dùng x_c
+\def\W{44}     % bề rộng cuộn W_c
+\def\r{2}      % cắt mép r
+% phần cuộn lại (không dùng)
+\fill[rew] (\Xc,0) rectangle (\Lc,\W);
+\node[lab, align=center, text width=18mm] at ({(\Xc+\Lc)/2},{\W/2}) {phần cuộn lại\\(cuộn dùng\\một phần)};
+% cắt mép hai bên
+\fill[trim] (0,0) rectangle (\Xc,\r);
+\fill[trim] (0,\W-\r) rectangle (\Xc,\W);
+% các dải: từ dưới lên
+\fill[strip] (0,\r) rectangle (\Xc,\r+12);          % o1
+\fill[strip] (0,\r+12) rectangle (\Xc,\r+24);       % o1
+\fill[strip] (0,\r+24) rectangle (\Xc,\r+33);       % o2
+\fill[left]  (0,\r+33) rectangle (\Xc,\W-\r);       % dải thừa
+\node[lab] at (13,\r+6) {$o_1$, $j=1$};
+\node[lab] at (13,\r+18) {$o_1$, $j=2$};
+\node[lab] at (13,\r+28.5) {$o_2$, $j=3$};
+\node[lab] at (13,{(\r+33+\W-\r)/2}) {$y_c$};
+% đường cắt ngang chia thành 3 pass
+\foreach \x in {26,52} \draw[cut] (\x,0) -- (\x,\W);
+\draw[cut] (\Xc,0) -- (\Xc,\W);
+\foreach \i/\x in {1/13,2/39,3/65} \node[lab, inner sep=1pt] at (\x+0,-3.5) {pass \i};
+% khung cuộn
+\draw[black!80, thick] (0,0) rectangle (\Lc,\W);
+% kích thước
+\draw[dim] (0,\W+4) -- node[lab, above]{độ dài dùng $x_c = 3\,\hat{x}_{c3}$} (\Xc,\W+4);
+\draw[dim] (0,\W+11) -- node[lab, above]{độ dài cuộn $L_c$} (\Lc,\W+11);
+\draw[dim] (\Lc+4,0) -- node[lab, right]{bề rộng $W_c$} (\Lc+4,\W);
+% chú thích phía dưới, hai cột
+\begin{scope}[shift={(0,-12)}]
+  \fill[strip] (0,-2) rectangle (6,2);   \node[lab, anchor=west] at (8,0)   {dải giao cho đơn hàng $o$ ($\mu_{ocj}$, $v_{ocj}$)};
+  \fill[left]  (0,-9) rectangle (6,-5);  \node[lab, anchor=west] at (8,-7)  {dải thừa $y_c$: retail ($y^r_c$) hoặc phế ($y^s_c$)};
+  \fill[trim]  (0,-16) rectangle (6,-12);\node[lab, anchor=west] at (8,-14) {cắt mép $r$ mỗi bên ($e_c$)};
+  \fill[rew]   (90,-2) rectangle (96,2); \node[lab, anchor=west] at (98,0)  {phần cuộn lại cất kho ($\gamma^P_c = 1$)};
+  \draw[cut]   (93,-9) -- (93,-5);       \node[lab, anchor=west] at (98,-7) {đường cắt ngang (crosscut)};
+  \node[lab, anchor=west] at (90,-14) {ví dụ: $i = 3$ pass ($\delta_{c3} = 1$)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+{
+ "instance": "PS10",
+ "symmetry": true,
+ "threads": 8,
+ "gurobi": "13.0.3",
+ "seed": 1,
+ "mipstart": false,
+ "tag": "_s1",
+ "status": 9,
+ "wall_s": 3600.1,
+ "runtime_s": 3600.1,
+ "obj": 1766585.862222401,
+ "bound": 1499394.521758404,
+ "gap": 0.15124729919884264,
+ "paper": null,
+ "kpi": {
+  "coils": 60,
+  "used_w": 732083,
+  "served": 600550,
+  "retails": 124483,
+  "scrap": 7050,
+  "edge_trim": 6195,
+  "rolled_n": 0,
+  "rolled_w": 0,
+  "cross": 39,
+  "T": 1302.0,
+  "Cmax": 407.0,
+  "acc_min": 81,
+  "acc_mean": 100,
+  "acc_max": 118,
+  "Acu": 2.8,
+  "obj": 1766585.86
+ },
+ "indep_check": {
+  "violations": 0,
+  "rules": [],
+  "examples": [],
+  "Z_checker": 1766585.86,
+  "Z_model": 1766585.86
+ }
+}

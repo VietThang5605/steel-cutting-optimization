@@ -1,0 +1,14 @@
+{
+ "instance": "PS06",
+ "gen": "ffd_k",
+ "seed": 1,
+ "tl": 60.0,
+ "columns": 42194,
+ "t_gen": 0.1,
+ "t_mip": 5.5,
+ "status": 2,
+ "Z": 1728310.3981748535,
+ "gap_chon_mau": 1.5008880367703889e-05,
+ "vi_pham": 0,
+ "cuon": 54
+}

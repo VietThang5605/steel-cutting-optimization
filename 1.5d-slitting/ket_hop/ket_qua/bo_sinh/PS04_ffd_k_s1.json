@@ -1,0 +1,14 @@
+{
+ "instance": "PS04",
+ "gen": "ffd_k",
+ "seed": 1,
+ "tl": 60.0,
+ "columns": 8430,
+ "t_gen": 0.0,
+ "t_mip": 0.2,
+ "status": 2,
+ "Z": 1035446.2258853029,
+ "gap_chon_mau": 7.378832391227517e-05,
+ "vi_pham": 0,
+ "cuon": 26
+}

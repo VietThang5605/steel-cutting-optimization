@@ -1,0 +1,28 @@
+=== 1. LP RELAXATION CROSS-CHECK: Clean PDF MILP vs sp_model.py ===
+Set parameter TimeLimit to value 3600
+Set parameter MIPGap to value 0.0001
+  PS02: clean_LP=47699.928583 | sp_LP=47699.928583 | |diff|=4.802e-10 | rel=1.007e-14 | clean_rows=28882 vs paper=43430
+Set parameter TimeLimit to value 3600
+Set parameter MIPGap to value 0.0001
+  PS04: clean_LP=58750.439360 | sp_LP=58750.439360 | |diff|=1.412e-09 | rel=2.403e-14 | clean_rows=30203 vs paper=44409
+Set parameter TimeLimit to value 3600
+Set parameter MIPGap to value 0.0001
+  PS06: clean_LP=86915.931672 | sp_LP=86915.931240 | |diff|=4.319e-04 | rel=4.970e-09 | clean_rows=101499 vs paper=114551
+Set parameter TimeLimit to value 3600
+Set parameter MIPGap to value 0.0001
+  PS08: clean_LP=163703.905603 | sp_LP=163703.905603 | |diff|=8.731e-11 | rel=5.334e-16 | clean_rows=186626 vs paper=225136
+Set parameter TimeLimit to value 3600
+Set parameter MIPGap to value 0.0001
+  AS02: clean_LP=36965.882312 | sp_LP=36965.882312 | |diff|=2.372e-09 | rel=6.417e-14 | clean_rows=363974 vs paper=524571
+
+=== 2. INTEGER OPTIMA CROSS-CHECK (gap=0): Clean PDF MILP on PS02 & PS04 ===
+  PS02: status=2 | clean_Z=1218442.0828 | paper_Z=1218442 | time=2.38s
+  PS04: status=2 | clean_Z=981550.2546 | paper_Z=981550 | time=2.65s
+
+=== 3. PAPER TABLE 6 DUAL BOUND CONSISTENCY CHECK ON 3600s SOLUTIONS ===
+  PS06: ours=[LB 1,423,191.4, Z 1,515,596.4] | paper=[LB~1,340,112.3, Z 1,502,368.0] | intervals_consistent=True
+  PS08: ours=[LB 1,824,260.9, Z 1,859,076.7] | paper=[LB~1,806,130.9, Z 1,860,073.0] | intervals_consistent=True
+  PS10: ours=[LB 1,499,394.5, Z 1,766,585.9] | paper=[LB~1,322,723.0, Z 1,857,757.0] | intervals_consistent=True
+  AS04: ours=[LB 618,653.0, Z 665,240.3] | paper=[LB~553,024.2, Z 685,284.0] | intervals_consistent=True
+  AS06: ours=[LB 861,285.4, Z 1,049,428.1] | paper=[LB~720,231.3, Z 1,192,436.0] | intervals_consistent=True
+  AS08: ours=[LB 1,299,370.0, Z 1,340,351.7] | paper=[LB~1,274,904.4, Z 1,346,256.0] | intervals_consistent=True

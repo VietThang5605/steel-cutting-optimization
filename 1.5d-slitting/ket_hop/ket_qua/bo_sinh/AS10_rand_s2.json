@@ -1,0 +1,14 @@
+{
+ "instance": "AS10",
+ "gen": "rand",
+ "seed": 2,
+ "tl": 60.0,
+ "columns": 806347,
+ "t_gen": 22.3,
+ "t_mip": 60.1,
+ "status": 9,
+ "Z": 1264046.4966694051,
+ "gap_chon_mau": 0.25635665877324015,
+ "vi_pham": 0,
+ "cuon": 81
+}

@@ -1,0 +1,14 @@
+{
+ "instance": "PS06",
+ "gen": "rand",
+ "seed": 3,
+ "tl": 60.0,
+ "columns": 123561,
+ "t_gen": 3.3,
+ "t_mip": 60.3,
+ "status": 9,
+ "Z": 1620141.3867247526,
+ "gap_chon_mau": 0.09265267163181387,
+ "vi_pham": 0,
+ "cuon": 53
+}

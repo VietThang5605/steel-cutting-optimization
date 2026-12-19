@@ -1,0 +1,28 @@
+# Môi trường Python & bộ đệm
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# File hệ điều hành
+.DS_Store
+
+# Giấy phép và nhật ký Gurobi thô; chỉ giữ các nhật ký đã lọc
+*.lic
+gurobi.lic
+*.log
+!1.5d-slitting/kiem_tra_doc_lap/run_20261216_gurobi13.log
+!1.5d-slitting/sp_milp/results_table6/*_sym_s1.gurobi.log
+!1.5d-slitting/sp_milp/results_gurobi/AS02_sym.gurobi.log
+!1.5d-slitting/sp_milp/results_exp/AS02_sym_E[23]_seed[12].gurobi.log
+!1.5d-slitting/ket_hop/ket_qua/khoi_dau_tree15/*_T3600_s1.log
+
+# Kết quả vector nhị phân dung lượng lớn & dữ liệu bên thứ ba
+*.npy
+1d-tree/heuristictree-main/
+1d-tree/rgrl1/instances_all.json
+1.5d-slitting/datasets/*/
+1.5d-slitting/datasets/*.zip
+
+# Hình sinh lại
+report-scripts/figures/output/

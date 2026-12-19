@@ -1,0 +1,110 @@
+{
+ "PS02": {
+  "vars": 11862,
+  "binary": 4766,
+  "fixed": 37,
+  "cons": 44956,
+  "coils": 117,
+  "orders": 25,
+  "sec": 0.1
+ },
+ "PS04": {
+  "vars": 13193,
+  "binary": 4887,
+  "fixed": 52,
+  "cons": 45777,
+  "coils": 129,
+  "orders": 25,
+  "sec": 0.1
+ },
+ "PS06": {
+  "vars": 33307,
+  "binary": 11023,
+  "fixed": 66,
+  "cons": 120168,
+  "coils": 175,
+  "orders": 50,
+  "sec": 0.2
+ },
+ "PS08": {
+  "vars": 73763,
+  "binary": 14591,
+  "fixed": 56,
+  "cons": 232447,
+  "coils": 196,
+  "orders": 50,
+  "sec": 0.4
+ },
+ "PS10": {
+  "vars": 96179,
+  "binary": 21614,
+  "fixed": 87,
+  "cons": 366885,
+  "coils": 223,
+  "orders": 75,
+  "sec": 0.7
+ },
+ "PS12": {
+  "vars": 38915,
+  "binary": 12200,
+  "fixed": 94,
+  "cons": 145402,
+  "coils": 222,
+  "orders": 75,
+  "sec": 0.2
+ },
+ "AS02": {
+  "vars": 125190,
+  "binary": 46545,
+  "fixed": 355,
+  "cons": 543026,
+  "coils": 935,
+  "orders": 25,
+  "sec": 0.9
+ },
+ "AS04": {
+  "vars": 119269,
+  "binary": 44153,
+  "fixed": 181,
+  "cons": 452257,
+  "coils": 798,
+  "orders": 25,
+  "sec": 0.8
+ },
+ "AS06": {
+  "vars": 329013,
+  "binary": 80174,
+  "fixed": 397,
+  "cons": 1150393,
+  "coils": 1136,
+  "orders": 48,
+  "sec": 3.5
+ },
+ "AS08": {
+  "vars": 224209,
+  "binary": 77960,
+  "fixed": 622,
+  "cons": 915409,
+  "coils": 1579,
+  "orders": 50,
+  "sec": 1.6
+ },
+ "AS10": {
+  "vars": 326785,
+  "binary": 95473,
+  "fixed": 739,
+  "cons": 1287836,
+  "coils": 1690,
+  "orders": 75,
+  "sec": 2.5
+ },
+ "AS12": {
+  "vars": 383705,
+  "binary": 110916,
+  "fixed": 703,
+  "cons": 1604322,
+  "coils": 1783,
+  "orders": 75,
+  "sec": 3.5
+ }
+}

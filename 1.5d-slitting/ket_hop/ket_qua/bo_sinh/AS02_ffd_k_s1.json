@@ -1,0 +1,14 @@
+{
+ "instance": "AS02",
+ "gen": "ffd_k",
+ "seed": 1,
+ "tl": 60.0,
+ "columns": 80133,
+ "t_gen": 0.3,
+ "t_mip": 2.8,
+ "status": 2,
+ "Z": 2158593.4961492014,
+ "gap_chon_mau": 9.397530872510774e-05,
+ "vi_pham": 0,
+ "cuon": 39
+}

@@ -1,0 +1,7 @@
+gurobipy~=13.0
+highspy>=1.16.0
+numpy>=1.26
+numba>=0.60
+matplotlib>=3.9
+scipy
+pandas

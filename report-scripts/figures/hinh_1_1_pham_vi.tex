@@ -1,0 +1,36 @@
+% Hình phạm vi: hai bài nền, phần kết hợp và chương tương ứng (bản 17/12, khung 5 chương).
+% Biên dịch: xelatex hinh_1_1_pham_vi.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\fontsize{9pt}{11pt}\selectfont\hyphenpenalty=10000
+\begin{tikzpicture}[
+  head/.style={draw=black!80, fill=blue!14, rounded corners=2pt, align=center, text width=70mm, inner sep=3pt, minimum height=10mm, font=\fontsize{9.5pt}{11.5pt}\selectfont\bfseries},
+  rep/.style={draw=black!70, fill=blue!5, rounded corners=2pt, align=left, text width=70mm, inner sep=3pt, minimum height=17mm},
+  ext/.style={draw=black!70, fill=orange!10, rounded corners=2pt, align=left, text width=70mm, inner sep=3pt, minimum height=13.5mm},
+  main/.style={draw=black!80, very thick, fill=green!8, rounded corners=2pt, align=center, text width=148mm, inner sep=4pt},
+  tag/.style={font=\fontsize{8.5pt}{10pt}\selectfont\itshape, black!70, anchor=south west, inner sep=1pt},
+  arr/.style={-{Stealth[length=2mm]}, black!75, thick}
+]
+\node[head] (h1) {Bressan và cộng sự (2023)\\heuristic TREE, cắt một chiều};
+\node[head, right=8mm of h1] (h2) {Sierra-Paradinas và cộng sự (2024)\\mô hình MILP xẻ cuộn thép 1,5 chiều};
+\node[rep, below=6mm of h1] (r1) {chạy lại mã của tác giả trên 1000 instance:\\khớp Bảng 2--4 của bài ở cả 10 nhóm};
+\node[rep, below=6mm of h2] (r2) {dựng lại mô hình (1)--(68) trên 12 instance:\\khớp 10/10 nghiệm đã công bố; chạy 3600 giây theo Bảng 6};
+\node[ext, below=6mm of r1] (e1) {lỗi ghi đè \texttt{x\_aux} và bản sửa;\\cài lại baseline RGR\_L1};
+\node[ext, below=6mm of r2] (e2) {sửa big-M của (38); bộ kiểm tra độc lập,\\thử đột biến, kiểm toán từng ràng buộc};
+\node[tag] at (r1.north west) {tái hiện (Chương 2)};
+\node[tag] at (r2.north west) {tái hiện (Chương 3, 5)};
+\node[tag] at (e1.north west) {kiểm tra thêm (Chương 2)};
+\node[tag] at (e2.north west) {kiểm tra thêm (Chương 3, 5)};
+\draw[arr] (h1) -- (r1); \draw[arr] (r1) -- (e1);
+\draw[arr] (h2) -- (r2); \draw[arr] (r2) -- (e2);
+\node[main, below=12mm of $(e1.south)!0.5!(e2.south)$] (kh) {\textbf{Phương pháp kết hợp (Chương 4, đánh giá ở Chương 5)}\\[1pt]
+  sinh mẫu cắt theo bề rộng $\rightarrow$ MILP chọn mẫu $\rightarrow$ điểm khởi đầu cho MILP đầy đủ};
+\draw[arr] (e1.south) -- node[right, font=\fontsize{8.5pt}{10pt}\selectfont\itshape, black!70]{ý tưởng rẽ nhánh để sinh mẫu} (e1.south |- kh.north);
+\draw[arr] (e2.south) -- node[right, font=\fontsize{8.5pt}{10pt}\selectfont\itshape, black!70]{mô hình đầy đủ, bộ kiểm tra} (e2.south |- kh.north);
+\end{tikzpicture}
+\end{document}

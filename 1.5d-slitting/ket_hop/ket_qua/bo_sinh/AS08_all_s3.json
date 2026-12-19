@@ -1,0 +1,14 @@
+{
+ "instance": "AS08",
+ "gen": "all",
+ "seed": 3,
+ "tl": 60.0,
+ "columns": 354215,
+ "t_gen": 1.4,
+ "t_mip": 60.0,
+ "status": 9,
+ "Z": 1340932.1528785028,
+ "gap_chon_mau": 0.01952912823766942,
+ "vi_pham": 0,
+ "cuon": 76
+}

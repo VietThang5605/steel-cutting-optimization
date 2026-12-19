@@ -1,0 +1,33 @@
+% Hình 2.1: mẫu cắt (pattern) của bài toán cắt một chiều, và cách Bressan et al. (2023) phân loại phần thừa
+% (loss nếu nhỏ hơn chi tiết nhỏ nhất, leftover nếu không). Số liệu minh hoạ lấy từ class_32 (L = 1188).
+% Biên dịch: xelatex hinh_2_1_mau_cat_1d.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\fontsize{9pt}{11pt}\selectfont
+\begin{tikzpicture}[x=0.088mm, y=1mm,
+  item/.style={draw=black!70, fill=blue!10},
+  waste/.style={draw=black!60, pattern=north east lines, pattern color=black!45},
+  dim/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, black!80},
+  lab/.style={font=\fontsize{8.5pt}{10pt}\selectfont}]
+% thanh 1: phần thừa nhỏ hơn chi tiết nhỏ nhất (51) -> loss
+\def\y{12}
+\foreach \a/\b/\t in {0/355/355, 355/570/215, 570/776/206, 776/982/206, 982/1171/189}
+  {\filldraw[item] (\a,\y) rectangle (\b,\y+6); \node at ({(\a+\b)/2},\y+3) {\t};}
+\filldraw[waste] (1171,\y) rectangle (1188,\y+6);
+\node[lab, anchor=west] at (1210,\y+3) {dư 17 < 51: \textbf{loss} (phế)};
+\node[lab, anchor=east] at (-20,\y+3) {mẫu A};
+% thanh 2: phần thừa đủ lớn -> leftover
+\def\y{0}
+\foreach \a/\b/\t in {0/431/431, 431/772/341, 772/987/215}
+  {\filldraw[item] (\a,\y) rectangle (\b,\y+6); \node at ({(\a+\b)/2},\y+3) {\t};}
+\filldraw[waste] (987,\y) rectangle (1188,\y+6);
+\node[lab, anchor=west] at (1210,\y+3) {dư 201 $\ge$ 51: \textbf{leftover}};
+\node[lab, anchor=east] at (-20,\y+3) {mẫu B};
+\draw[dim] (0,21) -- node[lab, above]{thanh chuẩn $L = 1188$} (1188,21);
+\end{tikzpicture}
+\end{document}

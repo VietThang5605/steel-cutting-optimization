@@ -1,0 +1,33 @@
+% Hình 4.2: các nhóm ràng buộc của mô hình Sierra-Paradinas et al. (2024), biến chính và số hiệu công thức,
+% theo bảng đối chiếu (1)-(68) với sp_model.py. Biên dịch: xelatex hinh_4_2_nhom_rang_buoc.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\fontsize{9pt}{11pt}\selectfont\hyphenpenalty=10000
+\begin{tikzpicture}[
+  every node/.append style={},
+  node distance=6mm and 6mm,
+  grp/.style={draw=black!75, fill=blue!7, rounded corners=2pt, align=left, text width=42mm, inner sep=3pt, minimum height=17mm},
+  obj/.style={draw=black!80, fill=orange!12, rounded corners=2pt, align=left, text width=150mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, black!75, thick}
+]
+\node[grp] (g1) {\textbf{1. Chọn cuộn, cách dùng}\\$\alpha_{c1}, \gamma^T_c, \gamma^P_c, \lambda_c$; độ dài dùng $x_c$\\CT \mbox{(5)--(13)}, (21)};
+\node[grp, right=of g1] (g2) {\textbf{2. Chia bề rộng thành dải}\\$\alpha_{cj}, \mu_{ocj}, \varphi_{oc}, \tau_c$; dải thừa $y_c$\\CT \mbox{(14)--(20)}, (68)};
+\node[grp, right=of g2] (g3) {\textbf{3. Line xẻ, tốc độ, dao}\\$\rho_{cms}$\\CT \mbox{(33)--(36)}};
+\node[grp, below=of g1] (g4) {\textbf{4. Số pass và độ dài}\\$\delta_{ci}, \hat{x}_{ci}$; độ dài dải $v_{ocj}$\\CT \mbox{(22)--(25)}, (37), (39), (40)};
+\node[grp, right=of g4] (g5) {\textbf{5. Khối lượng}\\$u_{ocji}, z_{ci}, z^r_{ci}, z^s_{ci}, e_c, \theta_c$\\CT \mbox{(26)--(32)}, (38), \mbox{(45)--(51)}};
+\node[grp, right=of g5] (g6) {\textbf{6. Thời gian, giao hàng}\\$t_{cm}, C_{\max}$; thừa, thiếu $u^+_o, u^-_o$\\CT \mbox{(41)--(44)}, \mbox{(59)--(61)}};
+\node[obj, below=9mm of g5] (o) {\textbf{Hàm mục tiêu \mbox{(1)--(4)}:} \ $\min\ 10 f_1 + f_2 + 30 f_3$, với $f_1$ = dải thừa retail, phế và phần cuộn lại (từ nhóm 1 và 5); $f_2$ = tổng thời gian và makespan (nhóm 6); $f_3$ = lệch khối lượng giao so với đơn (nhóm 6)};
+
+\draw[arr] (g1) -- (g2); \draw[arr] (g2) -- (g3);
+\draw[arr] (g1) -- (g4); \draw[arr] (g3.south) -- ++(0,-2mm) -| ($(g4.north east)+(-6mm,0)$);
+\draw[arr] (g4) -- (g5); \draw[arr] (g5) -- (g6);
+\draw[arr] (g4.south) -- (g4.south |- o.north);
+\draw[arr] (g5) -- (o);
+\draw[arr] (g6.south) -- (g6.south |- o.north);
+\end{tikzpicture}
+\end{document}

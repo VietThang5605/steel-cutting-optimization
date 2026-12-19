@@ -1,0 +1,49 @@
+% Hình 3.3: các bước của RGR_L1 cài lại (rgrl1.py). Biên dịch: xelatex hinh_3_3_rgrl1.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}          % chữ toán kiểu Times
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}  % trong báo cáo có thể đổi thành Times New Roman
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\begin{document}
+\fontsize{9.5pt}{11.5pt}\selectfont\hyphenpenalty=10000
+\begin{tikzpicture}[
+  node distance=4.5mm and 8mm,
+  box/.style={draw=black!75, rounded corners=2pt, fill=blue!6, align=center,
+              text width=56mm, inner sep=3pt, minimum height=8mm},
+  guess/.style={box, dashed, fill=orange!8},
+  dec/.style={draw=black!75, diamond, aspect=3.2, fill=white, align=center,
+              inner sep=0pt, text width=34mm},
+  term/.style={draw=black!75, rounded corners=7pt, fill=black!5, align=center,
+               text width=48mm, inner sep=3pt, minimum height=7mm},
+  arr/.style={-{Stealth[length=2mm]}, black!80, thick},
+  lab/.style={font=\fontsize{8.5pt}{10pt}\selectfont, fill=white, inner sep=1pt}
+]
+\node[term] (start) {Nhu cầu còn lại $r \leftarrow d$};
+\node[box, below=of start] (lp) {Giải nới lỏng LP bằng sinh cột Gilmore--Gomory\\(LP: HiGHS; bài toán con: knapsack)};
+\node[box, below=of lp] (sort) {Xét lần lượt các pattern theo $x_p$ giảm dần; làm tròn lên $\lceil x_p\rceil$ nhưng không vượt nhu cầu còn lại};
+\node[dec, below=of sort] (acc) {Phần dư của pattern\\chấp nhận được?};
+\node[guess, left=of acc, text width=32mm] (rule) {Chấp nhận nếu dư $\le \rho L$ hoặc dư $\ge$ chi tiết nhỏ nhất ($\rho = 0{,}005$)};
+\node[box, below=7mm of acc] (take) {Nhận pattern với số lần đã làm tròn; cập nhật $r$};
+\coordinate[below=4mm of take] (join);
+\node[dec, below=4mm of join] (any) {Vòng này nhận được\\pattern nào và $r > 0$?};
+\node[guess, below=of any] (ffdl) {Pha 2, FFD\_L cho phần còn lại: xếp FFD; nếu phần dư không chấp nhận được thì bớt dần từng chi tiết rồi điền lại bằng knapsack};
+\node[term, below=of ffdl] (end) {Danh sách pattern và số lần cắt};
+
+\draw[arr] (start) -- (lp);
+\draw[arr] (lp) -- (sort);
+\draw[arr] (sort) -- (acc);
+\draw[arr] (acc) -- node[lab, right]{có} (take);
+\draw[dashed, black!55, thick] (acc) -- (rule);
+\draw[arr] (acc.east) -- node[lab, above]{không, bỏ qua} ++(12mm,0) |- (join);
+\draw[thick, black!80] (take) -- (join);
+\draw[arr] (join) -- (any);
+\draw[arr] (any.east) -- node[lab, above, pos=0.35]{có} ++(30mm,0) |- (lp.east);
+\draw[arr] (any) -- node[lab, right]{không} (ffdl);
+\draw[arr] (ffdl) -- (end);
+
+\node[guess, text width=32mm, minimum height=5mm, inner sep=2pt,
+      font=\fontsize{8.5pt}{10pt}\selectfont, left=of ffdl] (lg)
+      {Khung nét đứt: chi tiết dựng lại từ mô tả thứ cấp, chưa đối chiếu được với Cherri et al. (2009)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+{
+ "instance": "PS02",
+ "gen": "tree",
+ "seed": 1,
+ "tl": 60.0,
+ "columns": 11611,
+ "t_gen": 0.0,
+ "t_mip": 0.3,
+ "status": 2,
+ "Z": 1218533.082824401,
+ "gap_chon_mau": 9.589330061224165e-05,
+ "vi_pham": 0,
+ "cuon": 25
+}
