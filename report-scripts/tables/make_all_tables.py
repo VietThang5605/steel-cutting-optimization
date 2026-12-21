@@ -317,4 +317,5 @@ if __name__ == "__main__":
     gen_ch2_tables()
     gen_ch5_milp_tables()
     gen_ch5_matheuristic_tables()
-    print("Đã sinh thành công toàn bộ 9 file bảng .tex trong bao-cao/bang/!")
+    n = len(list(HERE.glob("*_rows.tex")))
+    print(f"Đã sinh {n} file bảng .tex trong report-scripts/tables/")
