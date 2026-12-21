@@ -24,6 +24,7 @@ steel-cutting-optimization/
 │   ├── sp_milp/                   # Mô hình MILP (1)-(68), bộ kiểm tra độc lập, kết quả 3.600 s
 │   ├── kiem_tra_doc_lap/          # Bản cài đặt thứ hai đối chiếu nới lỏng LP & nghiệm nguyên
 │   └── ket_hop/                   # Bộ sinh tree15, MILP chọn mẫu, đối chứng A/B và kết quả JSON
+├── papers/                        # PDF hai bài báo nền (CC BY 4.0, kèm trích dẫn)
 ├── report-scripts/
 │   ├── tables/                    # Kịch bản sinh bảng LaTeX từ file kết quả JSON/CSV
 │   └── figures/                   # Mã nguồn matplotlib & TikZ vẽ các hình trong báo cáo
@@ -40,6 +41,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Bài báo nền
+
+Thư mục `papers/` chứa bản PDF của hai bài báo nền (Bressan & cs., 2023; Sierra-Paradinas & cs., 2024). Cả hai phát hành mở theo giấy phép CC BY 4.0; thông tin trích dẫn đầy đủ xem `papers/README.md`.
 
 ## Dữ liệu bên thứ ba
 
