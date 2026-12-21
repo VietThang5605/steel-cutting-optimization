@@ -24,7 +24,6 @@ steel-cutting-optimization/
 │   ├── sp_milp/                   # Mô hình MILP (1)-(68), bộ kiểm tra độc lập, kết quả 3.600 s
 │   ├── kiem_tra_doc_lap/          # Bản cài đặt thứ hai đối chiếu nới lỏng LP & nghiệm nguyên
 │   └── ket_hop/                   # Bộ sinh tree15, MILP chọn mẫu, đối chứng A/B và kết quả JSON
-├── papers/                        # PDF hai bài báo nền (CC BY 4.0, kèm trích dẫn)
 ├── report-scripts/
 │   ├── tables/                    # Kịch bản sinh bảng LaTeX từ file kết quả JSON/CSV
 │   └── figures/                   # Mã nguồn matplotlib & TikZ vẽ các hình trong báo cáo
@@ -44,7 +43,8 @@ pip install -r requirements.txt
 
 ## Bài báo nền
 
-Thư mục `papers/` chứa bản PDF của hai bài báo nền (Bressan & cs., 2023; Sierra-Paradinas & cs., 2024). Cả hai phát hành mở theo giấy phép CC BY 4.0; thông tin trích dẫn đầy đủ xem `papers/README.md`.
+1. G. M. Bressan, M. H. Pimenta-Zanon, F. Sakuray, "A tree-based heuristic for the one-dimensional cutting stock problem optimization using leftovers", *Materials*, vol. 16, no. 22, art. 7133, 2023. https://doi.org/10.3390/ma16227133 (cơ sở của phần `1d-tree/`).
+2. M. Sierra-Paradinas, Ó. Soto-Sánchez, A. Alonso-Ayuso, F. J. Martín-Campo, M. Gallego, "On solving the 1.5-dimensional cutting stock problem with heterogeneous slitting lines allocation in the steel industry", *Computers & Industrial Engineering*, vol. 191, art. 110120, 2024. https://doi.org/10.1016/j.cie.2024.110120 (cơ sở của phần `1.5d-slitting/`).
 
 ## Dữ liệu bên thứ ba
 
