@@ -268,6 +268,30 @@ def gen_ch5_matheuristic_tables():
             rows_5_7.append("\\midrule")
     (HERE / "bang_5_7_AB_300s_rows.tex").write_text("\n".join(rows_5_7) + "\n", encoding="utf-8")
 
+    # Bảng 5.7b: Đối chứng A vs B ở 300 s trên 7 instance còn lại (chạy 21/12, chay_AB_bay_bai.sh)
+    rows_5_7b = []
+    insts_ab7 = ["PS02", "PS04", "PS06", "PS08", "PS12", "AS02", "AS04"]
+    for idx, N in enumerate(insts_ab7):
+        for s in (1, 2, 3):
+            a = R300[(N, "A", s)]
+            b = R300[(N, "B", s)]
+            za, zb = a["Z_kiem_tra"], b["Z_kiem_tra"]
+            ga = 100.0 * max(0.0, 1.0 - a["bound"] / za)
+            gb = 100.0 * max(0.0, 1.0 - b["bound"] / zb)
+            diff = 100.0 * (zb / za - 1.0)
+            if abs(diff) < 0.005:
+                diff = 0.0
+            a_mark = "$^\\dagger$" if abs(a["Z"] - za) > 1.0 else ""
+            inst_col = N if s == 1 else ""
+            rows_5_7b.append(
+                f"{inst_col} & {s} & {vn(za, 0)}{a_mark} & {vn(a['bound'], 0)} & {vn(ga, 2)} & "
+                f"{vn(b['Z_heuristic'], 0)} ({vn(b['t_heuristic'], 1)}) & {vn(zb, 0)} & {vn(b['bound'], 0)} & {vn(gb, 2)} & "
+                f"{vn_signed(diff, 2)} \\\\"
+            )
+        if idx < len(insts_ab7) - 1:
+            rows_5_7b.append("\\midrule")
+    (HERE / "bang_5_7b_AB_300s_bay_bai_rows.tex").write_text("\n".join(rows_5_7b) + "\n", encoding="utf-8")
+
     # Bảng 5.8: Đối chứng A vs B ở mốc 3.600 s (AS10, AS12, seed 1)
     rows_5_8 = []
     for N in ("AS10", "AS12"):
@@ -293,4 +317,4 @@ if __name__ == "__main__":
     gen_ch2_tables()
     gen_ch5_milp_tables()
     gen_ch5_matheuristic_tables()
-    print("Đã sinh thành công toàn bộ 9 file bảng .tex trong report-scripts/tables/!")
+    print("Đã sinh thành công toàn bộ 9 file bảng .tex trong bao-cao/bang/!")

@@ -1,0 +1,20 @@
+{
+ "instance": "PS02",
+ "cach": "B",
+ "gen": "tree15",
+ "seed": 1,
+ "tong": 300.0,
+ "threads": 8,
+ "t_heuristic": 1.2,
+ "Z_heuristic": 1218540.082824401,
+ "vi_pham_heuristic": 0,
+ "Z_LP_co_dinh": 1218540.0828221368,
+ "noi_LP": 0.0,
+ "status": 2,
+ "bound": 1218414.7247851628,
+ "runtime": 1.367779016494751,
+ "Z": 1218468.082824364,
+ "gap": 4.379108484939162e-05,
+ "vi_pham": 0,
+ "Z_kiem_tra": 1218468.082824401
+}
